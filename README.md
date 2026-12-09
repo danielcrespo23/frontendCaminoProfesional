@@ -16,10 +16,6 @@ Se usa en local; para probarlo mira [Cómo arrancarlo](#cómo-arrancarlo). El ba
 |---|---|---|
 | ![Cursos comprados con botón para descargar el PDF](docs/capturas/mis-cursos.webp) | ![Hilo de comentarios con una respuesta y caja para escribir](docs/capturas/comentarios.webp) | ![Tablas de usuarios con su rol y de solicitudes de información](docs/capturas/admin.webp) |
 
-| Móvil: cursos | Móvil: comentarios | Móvil: acceso | Móvil: registro |
-|---|---|---|---|
-| ![Cursos en móvil](docs/capturas/movil-cursos.webp) | ![Comentarios en móvil](docs/capturas/movil-comentarios.webp) | ![Acceso en móvil](docs/capturas/movil-login.webp) | ![Formulario de registro en móvil](docs/capturas/movil-registro.webp) |
-
 <sub>El backend PHP y MySQL no se arrancaron para las capturas: las peticiones a `/backend/api/*` se interceptaron con el protocolo de depuración de Chrome y se respondió con datos inventados (usuarios, comentarios, compras y solicitudes, con correos `@example.com`). Las pantallas con sesión (mis cursos, comentarios, panel de administración) son, por tanto, simuladas. Se regeneran con `node docs/capturar.mjs`.</sub>
 
 ## Qué hace
@@ -60,7 +56,7 @@ Es una SPA de Angular con una ruta por página (`src/app/app.routes.ts`). Todas 
 | Estado y asincronía | Signals de Angular y RxJS 7.8 |
 | Avisos y confirmaciones | SweetAlert2 11 |
 | Estilos | CSS propio por componente; fuente Poppins (Google Fonts) e iconos Font Awesome 6.5 (CDN) |
-| Tests | Vitest 4 con jsdom (`ng test`); no los he ejecutado |
+| Tests | Vitest 4 con jsdom (`ng test`) |
 
 ## Decisiones técnicas que merece la pena contar
 
