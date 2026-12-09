@@ -1,59 +1,40 @@
-# CaminoProfesional
+# Camino Profesional · Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.10.
+Web para orientar a estudiantes que quieren estudiar un ciclo de Formación Profesional de informática. Explica cada ciclo (DAW, DAM, ASIR, SMR) y cada especialización (Ciberseguridad, Big Data, IA) y vende cursos de formación.
 
-## Development server
+Proyecto de clase hecho en equipo. El backend en PHP está en [backendCaminoProfesional](https://github.com/danielcrespo23/backendCaminoProfesional).
 
-To start a local development server, run:
+## Funcionalidades
 
-```bash
-ng serve
+- Una página por ciclo o especialización, con vídeo y contenido propio
+- Registro e inicio de sesión con sesión en servidor
+- Rutas protegidas con un guard de Angular
+- Catálogo de cursos con compra y descarga de los PDF comprados
+- Comentarios de usuarios
+- Formulario para pedir información
+- Carrusel de empresas y modal de bienvenida
+
+## Tecnologías
+
+- Angular 21 (componentes standalone y router)
+- TypeScript
+- CSS
+
+## Estructura
+
+```
+src/app/
+├── components/   carrusel, comentarios, header, footer, modal-bienvenida
+├── pages/        home, login, register, cursos, daw, dam, asir, smr, ciberseguridad, bigdata, ia
+├── guards/       auth.guard.ts
+└── services/     auth.ts (comunicación con la API PHP)
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Arrancar en local
 
 ```bash
-ng generate component component-name
+npm install
+npx ng serve
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Abre `http://localhost:4200`. Para el login, las compras y los comentarios necesitas el backend en marcha (mira su README).
