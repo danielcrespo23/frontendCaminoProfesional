@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>.l{stroke:#fff;stroke-width:2.5;stroke-opacity:.85}.t{stroke:#fff;stroke-width:1.5;stroke-opacity:.4}.f{fill:#fff;fill-opacity:.12}.a{stroke:#f7a500;stroke-width:4}.af{fill:#f7a500}.n{fill:#002b49}</style>
+<rect class="l n" x="70" y="55" width="440" height="310" rx="10"/><path class="l" d="M70 100H510"/>
+<circle class="l" cx="92" cy="78" r="5"/><circle class="l" cx="110" cy="78" r="5"/><rect class="l" x="140" y="68" width="300" height="20" rx="10"/>
+<rect class="l f" x="100" y="122" width="380" height="40" rx="4"/><rect class="l" x="100" y="180" width="110" height="160" rx="4"/>
+<rect class="l" x="228" y="180" width="118" height="72" rx="4"/><rect class="l" x="362" y="180" width="118" height="72" rx="4"/>
+<path class="t" d="M228 272h170M228 292h210M228 312h140"/>
+<path class="a" d="M462 318l-34 34 34 34M500 306l-20 92M520 318l34 34-34 34"/><path class="t" d="M70 420H400M70 414v12M400 414v12"/><path class="t" d="M30 55V365M24 55h12M24 365h12"/>
+</svg>

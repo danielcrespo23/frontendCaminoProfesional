@@ -270,15 +270,52 @@ nav ul li {
   color: white;
 }
 
-.video-fondo {
+/* ===== PLANOS: fondos propios en lugar de vídeos y fotos =====
+   Una lámina azul con cuadrícula de plano y, encima, un dibujo de líneas (public/planos/*.svg)
+   con lo que se aprende en cada ciclo. El único color de acento del dibujo es el ámbar de la marca. */
+.plano,
+.lamina {
+  background-color: #002b49;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center;
+}
+
+/* Fondo de cabecera: ocupa toda la sección, detrás del texto */
+.plano {
   position: absolute;
-  top: 50%;
-  left: 50%;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.plano img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: translate(-50%, -50%);
-  z-index: 0;
+  object-fit: contain;
+  transform: scale(1.15);
+  opacity: 0.2;
+}
+
+/* Viñeta: oscurece el centro para que el texto blanco destaque sobre el dibujo */
+.plano::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 55% 60% at center, rgba(0, 30, 55, 0.75), transparent 75%);
+}
+
+/* Ilustración en tarjetas e imágenes de contenido */
+.lamina {
+  object-fit: contain;
+  padding: 6%;
+  box-sizing: border-box;
 }
 
 .hero::before {
@@ -288,7 +325,7 @@ nav ul li {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0, 0, 0, 0.55);
+  background: radial-gradient(ellipse at center, rgba(0, 30, 55, 0.55), rgba(0, 30, 55, 0.15));
   z-index: 1;
 }
 

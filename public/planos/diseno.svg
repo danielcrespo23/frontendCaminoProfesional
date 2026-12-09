@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>.l{stroke:#fff;stroke-width:2.5;stroke-opacity:.85}.t{stroke:#fff;stroke-width:1.5;stroke-opacity:.4}.f{fill:#fff;fill-opacity:.12}.a{stroke:#f7a500;stroke-width:4}.af{fill:#f7a500}.n{fill:#002b49}</style>
+<rect class="t" stroke-dasharray="6 8" x="90" y="90" width="420" height="270"/>
+<path class="t" d="M110 330L200 110M400 340L500 120"/><circle class="l n" cx="200" cy="110" r="7"/><circle class="l n" cx="500" cy="120" r="7"/>
+<path class="a" d="M110 330C200 110 300 90 300 220S400 340 500 120"/>
+<rect class="l n" x="102" y="322" width="16" height="16"/><rect class="l n" x="292" y="212" width="16" height="16"/><rect class="l n" x="492" y="112" width="16" height="16"/>
+<path class="l" d="M300 220L250 370L300 400L350 370Z"/><path class="t" d="M300 228V380"/>
+</svg>

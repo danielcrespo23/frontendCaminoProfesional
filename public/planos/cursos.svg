@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<style>.l{stroke:#fff;stroke-width:2.5;stroke-opacity:.85}.t{stroke:#fff;stroke-width:1.5;stroke-opacity:.4}.f{fill:#fff;fill-opacity:.12}.a{stroke:#f7a500;stroke-width:4}.af{fill:#f7a500}.n{fill:#002b49}</style>
+<rect class="t" x="190" y="50" width="300" height="200" rx="12"/><rect class="l n" x="150" y="85" width="300" height="200" rx="12"/>
+<rect class="l n" x="110" y="120" width="300" height="200" rx="12"/><rect class="l f" x="110" y="120" width="300" height="120" rx="12"/>
+<path class="a" d="M246 155L290 180L246 205Z"/><path class="t" d="M130 262h180M130 284h120"/><path class="l" d="M130 302H390"/><path class="a" d="M130 302H285"/>
+<path class="l" d="M470 330l60-24 60 24-60 24z M494 340v24c0 10 72 10 72 0v-24"/><path class="t" d="M110 400H410M110 394v12M410 394v12"/>
+</svg>

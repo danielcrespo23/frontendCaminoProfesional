@@ -443,6 +443,8 @@ h2 {
 .hero-grado {
   position: relative;
   height: 90vh;
+  padding-top: 134px; /* cabecera fija */
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;

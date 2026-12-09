@@ -6,7 +6,7 @@ Quien la visita ve una página por ciclo (DAW, DAM, ASIR, SMR) y por especializa
 
 Se usa en local; para probarlo mira [Cómo arrancarlo](#cómo-arrancarlo). El backend en PHP está en [backendCaminoProfesional](https://github.com/danielcrespo23/backendCaminoProfesional).
 
-![Portada de Camino Profesional con el titular «Tu camino profesional en la informática empieza aquí» sobre un vídeo de fondo](docs/capturas/inicio.webp)
+![Portada de Camino Profesional con el titular «Tu camino profesional en la informática empieza aquí» sobre un plano con un editor de código dibujado](docs/capturas/inicio.webp)
 
 | Ciclo (DAW) | Cursos | Inicio de sesión |
 |---|---|---|
@@ -30,7 +30,7 @@ En móvil (390 px) la cabecera pasa a un menú desplegable:
 
 ## Qué hace
 
-- **Páginas de ciclo:** una por cada ciclo y especialización, con vídeo de fondo, cifras clave y contenido propio (`src/app/pages/`).
+- **Páginas de ciclo:** una por cada ciclo y especialización, con un plano dibujado de fondo, cifras clave y contenido propio (`src/app/pages/`).
 - **Registro e inicio de sesión:** formularios que hablan con la API PHP; la sesión vive en el servidor y se comprueba al arrancar la app.
 - **Cursos:** catálogo de 8 cursos con filtro por categoría, detalle con temario, carrito y compra. Los cursos comprados aparecen en «Mis cursos» con botón de descarga del PDF.
 - **Comentarios:** hilo con respuestas. Quien ha iniciado sesión comenta y responde; un administrador puede borrar.
@@ -97,6 +97,7 @@ Para regenerar las capturas, con la app en marcha y Chrome y ffmpeg instalados: 
 
 ## Créditos
 
+- Los fondos de cabecera y las ilustraciones de cada ciclo son dibujos SVG propios (`public/planos/`), sobre una cuadrícula de plano hecha con CSS (`.plano` y `.lamina` en `src/styles.css`). Sustituyen a los vídeos y fotos de stock que tenía antes, cuya licencia no constaba.
 - Proyecto de clase hecho en equipo con [sebasalbert](https://github.com/sebasalbert).
 - Fuente [Poppins](https://fonts.google.com/specimen/Poppins) (Google Fonts, licencia OFL) e iconos [Font Awesome](https://fontawesome.com/) 6.5, cargados desde sus CDN. Avisos con [SweetAlert2](https://sweetalert2.github.io/).
-- Las imágenes de `public/imagenesempresas/` (Amazon, Apple, Google, KPMG, Microsoft, Nvidia, OpenAI, Telefónica) muestran empresas reales: sus nombres y marcas son de sus dueños y se usan solo con fines educativos. Las fotos de `public/imagenesgrados/` y los vídeos de `public/videosPaginas/` son material que no es propio (en el vídeo de DAW se ve una marca de agua de Artlist) y no consta su licencia en el repo.
+- Las imágenes de `public/imagenesempresas/` (Amazon, Apple, Google, KPMG, Microsoft, Nvidia, OpenAI, Telefónica) muestran empresas reales: sus nombres y marcas son de sus dueños y se usan solo con fines educativos.
