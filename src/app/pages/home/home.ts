@@ -52,7 +52,7 @@ export class Home {
     2: 'JavaScript moderno (ES6+)',
     3: 'Java para principiantes',
     4: 'Apuntes: Bases de Datos',
-    5: 'Apuntes: ProgramaciÃ³n en C',
+    5: 'Apuntes: Programación en C',
     6: 'Git & GitHub completo',
     7: 'Docker desde cero',
     8: 'Linux para desarrolladores'
@@ -103,14 +103,14 @@ export class Home {
               this.cargarSolicitudes();
             }
           } else {
-            this.mensaje.set('âŒ ' + response.message);
+            this.mensaje.set('❌ ' + response.message);
           }
         },
         error: (err) => {
           this.enviando.set(false);
           this.mensaje.set(err instanceof TimeoutError
-            ? 'âŒ La solicitud tardÃ³ demasiado. IntÃ©ntalo de nuevo.'
-            : 'âŒ Error al enviar la solicitud');
+            ? '❌ La solicitud tardó demasiado. Inténtalo de nuevo.'
+            : '❌ Error al enviar la solicitud');
         }
       });
   }
@@ -147,12 +147,12 @@ export class Home {
 
   hacerAdmin(email: string, nombre: string) {
     Swal.fire({
-      title: 'Â¿Dar permisos de Admin?',
+      title: '¿Dar permisos de Admin?',
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#2ecc71',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, hacer Admin',
+      confirmButtonText: 'Sí, hacer Admin',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -160,7 +160,7 @@ export class Home {
           .subscribe({
             next: (res: any) => {
               if (res.success) {
-                Swal.fire('Â¡Actualizado!', `${nombre} ahora es administrador.`, 'success');
+                Swal.fire('¡Actualizado!', `${nombre} ahora es administrador.`, 'success');
                 this.cargarUsuarios();
               }
             },
@@ -175,13 +175,13 @@ export class Home {
 
   quitarAdmin(email: string, nombre: string) {
     Swal.fire({
-      title: 'Â¿Quitar permisos de Admin?',
+      title: '¿Quitar permisos de Admin?',
       text: `Vas a degradar a ${nombre} a usuario normal.`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#f39c12',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, quitar permisos',
+      confirmButtonText: 'Sí, quitar permisos',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -189,7 +189,7 @@ export class Home {
           .subscribe({
             next: (res: any) => {
               if (res.success) {
-                Swal.fire('Â¡Hecho!', `${nombre} ya no es administrador.`, 'success');
+                Swal.fire('¡Hecho!', `${nombre} ya no es administrador.`, 'success');
                 this.cargarUsuarios();
               }
             },
@@ -204,13 +204,13 @@ export class Home {
 
   hacerSuperAdmin(email: string, nombre: string) {
     Swal.fire({
-      title: 'Â¿Ascender a Super Admin?',
-      text: `${nombre} podrÃ¡ gestionar a otros administradores.`,
+      title: '¿Ascender a Super Admin?',
+      text: `${nombre} podrá gestionar a otros administradores.`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#2e9fff',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, ascender',
+      confirmButtonText: 'Sí, ascender',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -218,7 +218,7 @@ export class Home {
           .subscribe({
             next: (res: any) => {
               if (res.success) {
-                Swal.fire('Â¡Ascendido!', `${nombre} ahora es superadmin.`, 'success');
+                Swal.fire('¡Ascendido!', `${nombre} ahora es superadmin.`, 'success');
                 this.cargarUsuarios();
               }
             },
@@ -230,13 +230,13 @@ export class Home {
 
   degradarSuperAdmin(email: string, nombre: string) {
     Swal.fire({
-      title: 'Â¿Quitar Super Admin?',
-      text: `${nombre} pasarÃ¡ a ser admin normal.`,
+      title: '¿Quitar Super Admin?',
+      text: `${nombre} pasará a ser admin normal.`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#f39c12',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, quitar',
+      confirmButtonText: 'Sí, quitar',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -244,7 +244,7 @@ export class Home {
           .subscribe({
             next: (res: any) => {
               if (res.success) {
-                Swal.fire('Â¡Hecho!', `${nombre} ya no es superadmin.`, 'success');
+                Swal.fire('¡Hecho!', `${nombre} ya no es superadmin.`, 'success');
                 this.cargarUsuarios();
               }
             },
@@ -256,13 +256,13 @@ export class Home {
 
   borrarUsuario(email: string, nombre: string) {
     Swal.fire({
-      title: 'Â¿Eliminar usuario?',
-      text: `Vas a borrar a ${nombre} (${email}). Esta acciÃ³n es irreversible.`,
+      title: '¿Eliminar usuario?',
+      text: `Vas a borrar a ${nombre} (${email}). Esta acción es irreversible.`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#ff4757',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, borrar',
+      confirmButtonText: 'Sí, borrar',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -270,7 +270,7 @@ export class Home {
           .subscribe({
             next: (respuesta: any) => {
               if (respuesta.success) {
-                Swal.fire('Â¡Borrado!', 'El usuario ha sido eliminado.', 'success');
+                Swal.fire('¡Borrado!', 'El usuario ha sido eliminado.', 'success');
                 this.cargarUsuarios();
               }
             },
@@ -295,13 +295,13 @@ export class Home {
 
   borrarComentarioAdmin(id: any) {
     Swal.fire({
-      title: 'Â¿Eliminar comentario?',
-      text: 'Esta acciÃ³n es irreversible.',
+      title: '¿Eliminar comentario?',
+      text: 'Esta acción es irreversible.',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#ff4757',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, borrar',
+      confirmButtonText: 'Sí, borrar',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -312,13 +312,13 @@ export class Home {
           .subscribe({
             next: (respuesta: any) => {
               if (respuesta.success) {
-                Swal.fire('Â¡Borrado!', 'El comentario ha sido eliminado.', 'success');
+                Swal.fire('¡Borrado!', 'El comentario ha sido eliminado.', 'success');
               }
             },
             error: (err) => {
               console.error('Error al borrar comentario:', err);
               Swal.fire('Error', 'Hubo un error al borrar el comentario.', 'error');
-              this.cargarComentariosAdmin(); // Restaurar si fallÃ³
+              this.cargarComentariosAdmin(); // Restaurar si falló
             }
           });
       }
@@ -335,13 +335,13 @@ export class Home {
 
   borrarSolicitud(id: any, nombre: string) {
     Swal.fire({
-      title: 'Â¿Eliminar solicitud?',
-      text: `Vas a borrar la solicitud de ${nombre}. Esta acciÃ³n es irreversible.`,
+      title: '¿Eliminar solicitud?',
+      text: `Vas a borrar la solicitud de ${nombre}. Esta acción es irreversible.`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#ff4757',
       cancelButtonColor: '#3085d6',
-      confirmButtonText: 'SÃ­, borrar',
+      confirmButtonText: 'Sí, borrar',
       cancelButtonText: 'Cancelar'
     }).then((result: any) => {
       if (result.isConfirmed) {
@@ -349,7 +349,7 @@ export class Home {
           .subscribe({
             next: (respuesta: any) => {
               if (respuesta.success) {
-                Swal.fire('Â¡Borrada!', 'La solicitud ha sido eliminada.', 'success');
+                Swal.fire('¡Borrada!', 'La solicitud ha sido eliminada.', 'success');
                 this.cargarSolicitudes();
               }
             },

@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
 
@@ -10,6 +10,25 @@ import { Auth } from '../../services/auth';
 })
 export class Header {
   auth = inject(Auth);
+
+  // Menú desplegable en móvil
+  menuAbierto = signal(false);
+
+  alternarMenu() {
+    this.menuAbierto.update(abierto => !abierto);
+  }
+
+  cerrarMenu() {
+    this.menuAbierto.set(false);
+  }
+
+  // Cierra el menú al elegir una opción (enlace o botón), no al tocar un hueco del panel
+  cerrarSiEnlace(evento: Event) {
+    const destino = evento.target as HTMLElement;
+    if (destino.closest('a[routerLink], a[href]:not([href="#"]), button')) {
+      this.cerrarMenu();
+    }
+  }
 
   scrollToForm() {
     document.getElementById('puestostrabajoyformulario')

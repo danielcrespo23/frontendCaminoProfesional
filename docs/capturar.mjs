@@ -181,8 +181,9 @@ await ir('/', 'admin'); await espera(800); await bajarA('.admin-panel', 150); aw
 
 console.log('Móvil (390x844)');
 await preparar({ ancho: 390, alto: 844, movil: true });
-// La portada y las páginas de ciclo no se adaptan bien a 390 px (el titular del hero queda
-// recortado bajo la cabecera), así que en móvil se capturan las pantallas que sí se ven completas.
+await ir('/', 'anonimo'); await guardar('movil-inicio');
+await ev(`document.querySelector('.menu-toggle')?.click()`); await espera(500); await guardar('movil-menu');
+await ir('/daw'); await guardar('movil-ciclo-daw');
 await ir('/cursos', 'anonimo'); await guardar('movil-cursos');
 await ir('/', 'usuario'); await bajarA('app-comentarios', 160); await guardar('movil-comentarios');
 await ir('/login', 'anonimo'); await guardar('movil-login');

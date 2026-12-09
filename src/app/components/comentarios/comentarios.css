@@ -10,3 +10,24 @@
   background-color: #1a8ae8 !important;
   transition: background-color 0.2s ease;
 }
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #2e9fff;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.avatar--respuesta {
+  width: 32px;
+  height: 32px;
+  font-size: 0.8rem;
+  background: #4a69bd;
+}

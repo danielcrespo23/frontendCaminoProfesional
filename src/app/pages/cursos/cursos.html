@@ -65,7 +65,7 @@
       @for (curso of cursosFiltrados; track curso.id) {
         <div class="curso-card" (click)="abrirDetalle(curso)">
           <div class="card-header" [style.background]="curso.colorHeader">
-            <i class="fas" [class]="curso.icono"></i>
+            <i [class]="curso.icono" aria-hidden="true"></i>
             <span class="categoria-badge" [class]="curso.categoria">
               {{ curso.categoria === 'lenguaje' ? 'Lenguaje' : curso.categoria === 'apuntes' ? 'Apuntes' : 'Herramienta' }}
             </span>
@@ -124,7 +124,7 @@
           @for (curso of cursosCompradosList(); track curso.id) {
             <div class="mis-curso-card">
               <div class="mis-curso-header" [style.background]="curso.colorHeader">
-                <i class="fas" [class]="curso.icono"></i>
+                <i [class]="curso.icono" aria-hidden="true"></i>
               </div>
               <div class="mis-curso-body">
                 <span class="mis-curso-nivel" [class]="'nivel-' + curso.nivel.toLowerCase()">{{ curso.nivel }}</span>
@@ -165,7 +165,7 @@
     <div class="modal-curso" (click)="$event.stopPropagation()">
       <button class="modal-cerrar" (click)="cerrarDetalle()"><i class="fas fa-times"></i></button>
       <div class="modal-header" [style.background]="curso.colorHeader">
-        <i class="fas" [class]="curso.icono"></i>
+        <i [class]="curso.icono" aria-hidden="true"></i>
         <h2>{{ curso.titulo }}</h2>
         <span class="modal-nivel">{{ curso.nivel }}</span>
       </div>
@@ -248,7 +248,7 @@
           @for (item of carrito(); track item.id) {
             <div class="carrito-item">
               <div class="carrito-item-icono" [style.background]="item.colorHeader">
-                <i class="fas" [class]="item.icono"></i>
+                <i [class]="item.icono" aria-hidden="true"></i>
               </div>
               <div class="carrito-item-info">
                 <span class="carrito-item-titulo">{{ item.titulo }}</span>

@@ -11,8 +11,16 @@
   </div>
 
   <div class="main-bar">
-    <a class="logo" routerLink="/">CAMINOPROFESIONAL</a>
+    <a class="logo" routerLink="/" (click)="cerrarMenu()">CAMINOPROFESIONAL</a>
 
+    <!-- Botón de menú: solo se ve en pantallas estrechas -->
+    <button type="button" class="menu-toggle" (click)="alternarMenu()"
+            [attr.aria-expanded]="menuAbierto()" aria-controls="menu-principal"
+            [attr.aria-label]="menuAbierto() ? 'Cerrar menú' : 'Abrir menú'">
+      <i class="fa-solid" [class.fa-bars]="!menuAbierto()" [class.fa-xmark]="menuAbierto()" aria-hidden="true"></i>
+    </button>
+
+    <div class="menu-panel" id="menu-principal" [class.abierto]="menuAbierto()" (click)="cerrarSiEnlace($event)">
     <nav class="main-nav">
       <ul>
         <li class="dropdown">
@@ -55,6 +63,7 @@
         }
       </div>
       <button class="cta-button" (click)="scrollToForm()">Infórmate</button>
+    </div>
     </div>
   </div>
 </header>

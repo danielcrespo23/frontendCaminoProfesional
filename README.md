@@ -16,6 +16,16 @@ Se usa en local; para probarlo mira [Cómo arrancarlo](#cómo-arrancarlo). El ba
 |---|---|---|
 | ![Cursos comprados con botón para descargar el PDF](docs/capturas/mis-cursos.webp) | ![Hilo de comentarios con una respuesta y caja para escribir](docs/capturas/comentarios.webp) | ![Tablas de usuarios con su rol y de solicitudes de información](docs/capturas/admin.webp) |
 
+En móvil (390 px) la cabecera pasa a un menú desplegable:
+
+| Inicio | Menú abierto | Ciclo (DAW) | Cursos |
+|---|---|---|---|
+| ![Portada en móvil](docs/capturas/movil-inicio.webp) | ![Menú móvil desplegado con ciclos, especializaciones y acceso](docs/capturas/movil-menu.webp) | ![Página del ciclo DAW en móvil](docs/capturas/movil-ciclo-daw.webp) | ![Catálogo de cursos en móvil con filtros deslizables](docs/capturas/movil-cursos.webp) |
+
+| Comentarios | Inicio de sesión | Registro |
+|---|---|---|
+| ![Comentarios en móvil](docs/capturas/movil-comentarios.webp) | ![Inicio de sesión en móvil](docs/capturas/movil-login.webp) | ![Registro en móvil](docs/capturas/movil-registro.webp) |
+
 <sub>El backend PHP y MySQL no se arrancaron para las capturas: las peticiones a `/backend/api/*` se interceptaron con el protocolo de depuración de Chrome y se respondió con datos inventados (usuarios, comentarios, compras y solicitudes, con correos `@example.com`). Las pantallas con sesión (mis cursos, comentarios, panel de administración) son, por tanto, simuladas. Se regeneran con `node docs/capturar.mjs`.</sub>
 
 ## Qué hace
@@ -61,7 +71,7 @@ Es una SPA de Angular con una ruta por página (`src/app/app.routes.ts`). Todas 
 ## Decisiones técnicas que merece la pena contar
 
 - **Sesión en el servidor, no en el navegador.** `Auth` no guarda ningún token: todas las peticiones llevan `withCredentials: true` y `checkSession()` pregunta a `check-session.php` al iniciar la app para saber si hay sesión (`auth.ts`).
-- **Estado de sesión con signals.** `Auth` expone `usuario`, `esAdmin`, `esSuperAdmin` e `isAuthenticated` como signals, y un `BehaviorSubject` para los guards. Los componentes reaccionan con `effect`: la home carga las tablas del panel cuando `esAdmin()` pasa a verdadero (`home.ts`) y «Cursos» pide las compras o vacía el carrito según `isAuthenticated()` (`cursos.ts`).
+- **Estado de sesión con signals.** `Auth` expone `usuario`, `esAdmin`, `esSuperAdmin` e `isAuthenticated` como signals. Los componentes reaccionan con `effect`: la home carga las tablas del panel cuando `esAdmin()` pasa a verdadero (`home.ts`) y «Cursos» pide las compras o vacía el carrito según `isAuthenticated()` (`cursos.ts`).
 - **Botones del panel según el rol.** En `home.html` solo un superadmin ve ascender y degradar, y nadie ve el botón de borrar sobre su propia fila. Es solo presentación: quien decide es el backend.
 - **Borrado optimista con vuelta atrás.** Al borrar un comentario se quita de la lista al instante y, si la API falla, se recarga la lista (`comentarios.ts` y `home.ts`). Las confirmaciones usan SweetAlert2.
 - **Comentarios sin caché.** La lista se pide con `?t=<marca de tiempo>` para evitar respuestas cacheadas (`comentarios.ts`).
@@ -79,10 +89,7 @@ npm install
 npx ng serve --port 4201
 ```
 
-**Ojo:** `angular.json` apunta a `../proxy.conf.json` (un archivo fuera del repo que no se incluye) y, con ese archivo ausente, `ng serve` termina con el error *Proxy configuration file ... does not exist*. Hay dos salidas:
-
-- Crear `../proxy.conf.json`, junto a la carpeta del proyecto, con una regla que redirija `/backend` al servidor donde esté el backend (no lo he probado contra un backend real).
-- Para ver solo el frontend, pasar un proxy vacío: `npx ng serve --port 4201 --proxy-config ruta/a/proxy-vacio.json`, con `{}` como contenido del archivo. Así lo arranqué yo y la web carga en `http://localhost:4201`.
+`proxy.conf.json` redirige `/backend` a `http://localhost`, que es donde queda el backend si se sirve con XAMPP en `htdocs/backend`. Si el backend está en otro sitio, cambia el `target` de ese archivo.
 
 Sin backend se ven las páginas públicas, pero no funcionan el inicio de sesión, las compras, los comentarios ni el panel. El backend (PHP, MySQL y XAMPP) está en [su repositorio](https://github.com/danielcrespo23/backendCaminoProfesional).
 
@@ -92,5 +99,4 @@ Para regenerar las capturas, con la app en marcha y Chrome y ffmpeg instalados: 
 
 - Proyecto de clase hecho en equipo con [sebasalbert](https://github.com/sebasalbert).
 - Fuente [Poppins](https://fonts.google.com/specimen/Poppins) (Google Fonts, licencia OFL) e iconos [Font Awesome](https://fontawesome.com/) 6.5, cargados desde sus CDN. Avisos con [SweetAlert2](https://sweetalert2.github.io/).
-- Las imágenes de `public/imagenesempresas/` (Amazon, Apple, Google, KPMG, Microsoft, Nvidia, OpenAI, Telefónica) muestran empresas reales: sus nombres y marcas son de sus dueños y se usan solo con fines educativos. Las fotos de `public/imagenesgrados/` y los vídeos de `public/videosPaginas/` son material que no es propio (en el vídeo de DAW se ve una marca de agua de Artlist) y no consta su licencia en el repo.
-- Los avatares de los comentarios se piden a [ui-avatars.com](https://ui-avatars.com/).
+- Las imágenes de `public/imagenesempresas/` (Amazon, Apple, Google, KPMG, Microsoft, Nvidia, OpenAI, Telefónica) muestran empresas reales: sus nombres y marcas son de sus dueños y se usan solo con fines educativos. Las fotos de `public/imagenesgrados/` y los vídeos de `public/videosPaginas/` son material que no es propio (en el vídeo de DAW se ve una marca de agua de Artlist) y no consta su licencia en el repo.

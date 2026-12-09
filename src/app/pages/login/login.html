@@ -5,12 +5,12 @@
 
     <form (ngSubmit)="login()">
       <div class="form-group">
-        <label>Email o Usuario:</label>
+        <label>Email:</label>
         <input 
-          type="text" 
+          type="email" autocomplete="email" 
           [(ngModel)]="email" 
           name="email" 
-          placeholder="admin o tu email"
+          placeholder="tu@email.com"
           required>
       </div>
 

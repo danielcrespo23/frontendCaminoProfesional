@@ -8,9 +8,7 @@
   <!-- Área de escritura para usuarios logueados -->
   @if (isLoggedIn) {
     <div style="display: flex; gap: 12px; margin-bottom: 28px;">
-      <img [src]="'https://ui-avatars.com/api/?name=' + nombreUsuario + '&background=2e9fff&color=fff'"
-           style="width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;"
-           [alt]="nombreUsuario">
+      <span class="avatar" aria-hidden="true">{{ iniciales(nombreUsuario) }}</span>
       <div style="flex: 1;">
         <textarea name="texto_comentario" [(ngModel)]="nuevoComentario"
           placeholder="Deja tu comentario..."
@@ -47,9 +45,7 @@
 
       <!-- Comentario principal -->
       <div style="display: flex; gap: 12px;">
-        <img [src]="'https://ui-avatars.com/api/?name=' + c.NOMBRE + '&background=2e9fff&color=fff'"
-             style="width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;"
-             [alt]="c.NOMBRE">
+        <span class="avatar" aria-hidden="true">{{ iniciales(c.NOMBRE) }}</span>
         <div style="flex-grow: 1;">
           <strong style="color: #2e9fff;">{{ c.NOMBRE }}</strong>
           <span style="color: #999; font-size: 0.85em; margin-left: 10px;">{{ c.fecha_creacion | date:'mediumDate' }}</span>
@@ -101,9 +97,7 @@
       @for (r of obtenerRespuestas(c.id); track r.id) {
         <div style="display: flex; gap: 12px; margin-top: 14px; margin-left: 52px;
                     background: #f8f9fa; padding: 12px; border-radius: 8px; border-left: 3px solid #2e9fff;">
-          <img [src]="'https://ui-avatars.com/api/?name=' + r.NOMBRE + '&background=4a69bd&color=fff'"
-               style="width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;"
-               [alt]="r.NOMBRE">
+          <span class="avatar avatar--respuesta" aria-hidden="true">{{ iniciales(r.NOMBRE) }}</span>
           <div style="flex-grow: 1;">
             <strong style="color: #4a69bd; font-size: 0.95em;">{{ r.NOMBRE }}</strong>
             <span style="color: #aaa; font-size: 0.8em; margin-left: 8px;">{{ r.fecha_creacion | date:'mediumDate' }}</span>

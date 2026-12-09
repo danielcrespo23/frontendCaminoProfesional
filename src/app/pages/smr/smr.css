@@ -89,7 +89,7 @@ h2 {
   transform: translateY(-2px);
 }
 
-/* ===== SECCIÃ“N QUÃ‰ ES ===== */
+/* ===== SECCIÓN QUÉ ES ===== */
 .que-es {
   background: #f5f5fa;
 }
@@ -223,7 +223,7 @@ h2 {
   color: #7b1fa2;
 }
 
-/* ===== ESTADÃSTICAS ===== */
+/* ===== ESTADÍSTICAS ===== */
 .estadisticas {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -530,7 +530,7 @@ h2 {
   box-shadow: 0 4px 15px rgba(0,67,116,0.3);
 }
 
-/* MÃ³dulos Grid */
+/* Módulos Grid */
 .modulos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -751,4 +751,34 @@ h2 {
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* Móvil: el hero crece con su contenido y las cifras pasan a varias filas */
+@media (max-width: 768px) {
+  .hero-grado {
+    height: auto;
+    min-height: 80svh;
+    padding: 130px 0 40px; /* deja sitio a la cabecera fija */
+  }
+
+  .hero-content-grado {
+    max-width: 100%;
+    padding: 24px 16px;
+  }
+
+  .hero-content-grado h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-stats {
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    margin: 24px 0;
+  }
 }

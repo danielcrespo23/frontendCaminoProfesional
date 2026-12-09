@@ -1090,3 +1090,55 @@ html {
     max-width: 1400px;
   }
 }
+
+/* =========================
+   MÓVIL Y TABLETA
+   ========================= */
+@media (max-width: 1100px) {
+  /* La cabecera fija es más baja con el menú plegado */
+  .elementosprincipales {
+    padding-top: 110px;
+  }
+}
+
+@media (max-width: 768px) {
+  .elementosprincipales {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .elementosprincipales .contenidoGrados {
+    padding: 24px 18px;
+    margin: 24px auto;
+  }
+
+  .elementosprincipales .contenidoGrados h2 {
+    font-size: 1.6rem;
+  }
+
+  /* El hero crece con su contenido en lugar de recortarlo */
+  .hero {
+    height: auto;
+    min-height: calc(100svh - 110px);
+    padding: 40px 0;
+    border-radius: 12px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+  }
+
+  .btn-hero {
+    display: inline-block;
+  }
+
+  .textosencillo h1,
+  .textosencillo p {
+    font-size: 1.4rem;
+  }
+}

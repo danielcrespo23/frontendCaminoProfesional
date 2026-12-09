@@ -1,29 +1,22 @@
-import { Component, ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-@Component({
-  selector: 'app-carrusel',
-  standalone: true,
-  templateUrl: './carrusel.html',
-  styleUrls: ['./carrusel.css']
-})
-export class CarruselComponent implements AfterViewInit {
-  @ViewChild('carrusel') carruselRef!: ElementRef;
-  
-  velocidad = 1;
-  direccion = 1;
+import { Carrusel } from './carrusel';
 
-  ngAfterViewInit() {
-    setInterval(() => this.moverCarrusel(), 20);
-  }
+describe('Carrusel', () => {
+  let component: Carrusel;
+  let fixture: ComponentFixture<Carrusel>;
 
-  moverCarrusel() {
-    const carrusel = this.carruselRef.nativeElement;
-    if (carrusel.scrollLeft + carrusel.clientWidth >= carrusel.scrollWidth) {
-      this.direccion = -1;
-    }
-    if (carrusel.scrollLeft <= 0) {
-      this.direccion = 1;
-    }
-    carrusel.scrollLeft += this.velocidad * this.direccion;
-  }
-}
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [Carrusel],
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(Carrusel);
+    component = fixture.componentInstance;
+    await fixture.whenStable();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

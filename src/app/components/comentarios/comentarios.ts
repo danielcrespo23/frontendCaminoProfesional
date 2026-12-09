@@ -139,4 +139,10 @@ export class Comentarios implements OnInit {
   irAlLogin(): void {
     this.router.navigate(['/login']);
   }
+
+  // Iniciales para el avatar, generadas aquí para no enviar el nombre a un servicio externo.
+  iniciales(nombre: string | null | undefined): string {
+    const partes = (nombre ?? '').trim().split(/\s+/).filter(Boolean);
+    return partes.slice(0, 2).map(p => p[0].toUpperCase()).join('') || '?';
+  }
 }

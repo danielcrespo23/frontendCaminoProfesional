@@ -21,6 +21,16 @@
   pointer-events: none;
 }
 
+/* Velo oscuro sobre el vídeo para que el texto blanco se lea en cualquier fotograma */
+.cursos-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 30, 55, 0.62);
+  z-index: 1;
+  pointer-events: none;
+}
+
 .hero-content {
   position: relative;
   z-index: 2;
@@ -1097,14 +1107,19 @@
 }
 
 @media (max-width: 768px) {
-  .cursos-page { padding-top: 120px; }
+  .cursos-page { padding-top: 97px; }
 
   .cursos-hero { padding: 60px 24px; }
   .cursos-hero h1 { font-size: 2rem; }
   .hero-stats { gap: 28px; }
   .hero-stat strong { font-size: 1.5rem; }
 
-  .filtros-section { padding: 16px 24px; top: 120px; }
+  .filtros-section { padding: 12px 16px; top: 97px; }
+  .filtros-container h2 { font-size: 1.1rem; }
+  /* Una sola fila de filtros que se desliza en horizontal */
+  .filtros-botones { width: 100%; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .filtros-botones::-webkit-scrollbar { display: none; }
+  .filtros-botones button { flex-shrink: 0; padding: 8px 16px; }
   .filtros-container { flex-direction: column; align-items: flex-start; gap: 12px; }
 
   .cursos-grid-section { padding: 35px 18px; }

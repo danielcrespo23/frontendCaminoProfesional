@@ -1,0 +1,123 @@
+/* Escritorio: el panel no existe a efectos de maquetación y la cabecera se ve como siempre */
+.menu-panel {
+  display: contents;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Pantallas estrechas: botón de menú y panel desplegable */
+@media (max-width: 1100px) {
+  .top-bar {
+    padding: 6px 16px;
+    font-size: 0.8rem;
+  }
+
+  .top-nav a,
+  .insti-access a {
+    margin-right: 0;
+  }
+
+  .main-bar {
+    flex-wrap: wrap;
+    padding: 10px 16px;
+  }
+
+  .logo {
+    font-size: 1.15rem;
+    margin-right: 0;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #dde3ea;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--color-primary-dark);
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 3px solid var(--color-secondary-accent);
+    outline-offset: 2px;
+  }
+
+  .menu-panel {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px 0 6px;
+    max-height: calc(100dvh - 110px);
+    overflow-y: auto;
+  }
+
+  .menu-panel.abierto {
+    display: flex;
+  }
+
+  .main-nav ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .main-nav ul li {
+    margin: 0;
+    padding: 0;
+    display: block;
+    border-bottom: 1px solid #eef1f4;
+  }
+
+  .main-nav > ul > li > a {
+    padding: 12px 4px;
+  }
+
+  /* En móvil los submenús se muestran abiertos dentro del panel */
+  .dropdown > a {
+    pointer-events: none;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #6b7785;
+  }
+
+  .main-nav .dropdown-content {
+    display: block !important;
+    position: static;
+    min-width: 0;
+    border: none;
+    padding: 0 0 8px 8px;
+  }
+
+  .main-nav .dropdown-content li {
+    border-bottom: none;
+  }
+
+  .main-nav .dropdown-content li a {
+    padding: 8px 4px;
+    border-bottom: none;
+    white-space: normal;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .search-box {
+    width: auto;
+    margin-right: 0;
+    justify-content: center;
+  }
+
+  .cta-button {
+    width: 100%;
+  }
+}
